@@ -1,22 +1,21 @@
-from viz_manga import VizMangaDetails, VizMangaFetch
-from dataclasses import dataclass
+from mangaplus import MangaPlus
+from mangaplus.constants import Language, Viewer, Quality, Ranking, TitleType, PageType
 
-@dataclass
-class Series:
-    name: str
-    slug: str
+client = MangaPlus(lang=Language.ENGLISH, viewer=Viewer.VERTICAL)
 
-    @property
-    def link(self) -> str:
-        return f"https://www.viz.com/shonenjump/chapters/{self.slug}"
+# Register a new device
+device_id = "KindleID"
+client.register(device_id=device_id)
 
-series: Series = Series(None, "one-piece")
-details: VizMangaDetails = VizMangaDetails()
+# Fetch updates titles
+updates_content = client.getUpdates()
 
-free_chapter_list = []
+# Fetch all serializing titles
+titles = client.getAllTitlesV3(title_type=TitleType.SERIALIZING)
 
-for chapter in details.get_series_chapters(series):
-    if chapter.is_free:
-        free_chapter_list.append(str(chapter))
+title_detail = client.getTitleDetail(100246)
 
-print(free_chapter_list)
+# Get chapter images
+chapter_data = client.getMangaData(chapter_id=1018557, quality=Quality.SUPER_HIGH)
+
+print(chapter_data['mangaViewer']['pages'][0])
