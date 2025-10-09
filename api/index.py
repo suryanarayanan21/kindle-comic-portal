@@ -1,5 +1,15 @@
 from http.server import BaseHTTPRequestHandler
 from viz_manga import VizMangaDetails, VizMangaFetch
+from dataclasses import dataclass
+
+@dataclass
+class Series:
+    name: str
+    slug: str
+
+    @property
+    def link(self) -> str:
+        return f"https://www.viz.com/shonenjump/chapters/{self.slug}"
  
 class handler(BaseHTTPRequestHandler):
  
