@@ -1,31 +1,28 @@
 from http.server import BaseHTTPRequestHandler
-from viz_manga import VizMangaDetails, VizMangaFetch
-from dataclasses import dataclass
-
-@dataclass
-class Series:
-    name: str
-    slug: str
-
-    @property
-    def link(self) -> str:
-        return f"https://www.viz.com/shonenjump/chapters/{self.slug}"
+from mangaplus import MangaPlus
+from mangaplus.constants import Language, Viewer, Quality, Ranking, TitleType, PageType
  
 class handler(BaseHTTPRequestHandler):
  
     def do_GET(self):
 
-        series: Series = Series(None, "one-piece")
-        details: VizMangaDetails = VizMangaDetails()
+        client = MangaPlus(lang=Language.ENGLISH, viewer=Viewer.VERTICAL)
 
-        free_chapter_list = []
+        # Register a new device
+        device_id = "KindleID"
+        client.register(device_id=device_id)
 
-        for chapter in details.get_series_chapters(series):
-            if chapter.is_free:
-                free_chapter_list.append(str(chapter))
+        # Fetch updates titles
+        updates_content = client.getUpdates()
+
+        # Fetch all serializing titles
+        titles = client.getAllTitlesV3(title_type=TitleType.SERIALIZING)
+
+        # # Get chapter images
+        # chapter_data = client.getMangaData(chapter_id=1014090, quality=Quality.SUPER_HIGH)
 
         self.send_response(200)
         self.send_header('Content-type','text/plain')
         self.end_headers()
-        self.wfile.write(", ".join(free_chapter_list).encode('utf-8'))
+        self.wfile.write(", ".join(titles).encode('utf-8'))
         return

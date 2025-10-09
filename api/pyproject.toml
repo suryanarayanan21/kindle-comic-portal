@@ -3,8 +3,7 @@ name = "api"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12,<4.0"
+requires-python = ">=3.12"
 dependencies = [
-    "libjpeg62",
-    "viz-manga>=0.1.4",
+    "mangaplus>=1.23.2",
 ]
